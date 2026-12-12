@@ -402,6 +402,24 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   })();
+
+  // Menu links scroll to their section without adding "#section" to the web address.
+  (function () {
+    if (!window.history || !history.replaceState) return;
+    var clean = function () { history.replaceState(null, '', location.pathname + location.search); };
+    if (location.hash) clean();
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!link) return;
+      var id = link.getAttribute('href').slice(1);
+      var target = id === 'top' ? null : document.getElementById(id);
+      if (id !== 'top' && !target) return;
+      e.preventDefault();
+      if (target) target.scrollIntoView({ block: 'start' });
+      else window.scrollTo(0, 0);
+      clean();
+    });
+  })();
 </script>
 </body>
 </html>
