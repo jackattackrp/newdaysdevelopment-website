@@ -5,336 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Days Development · FiveM scripts, tested before delivery</title>
 <meta name="description" content="New Days Development builds and fixes FiveM QBCore scripts. Fixed-price quotes, tested on our own server, explained in plain language.">
-<meta property="og:title" content="New Days Development">
-<meta property="og:description" content="FiveM QBCore scripts, repairs and in-game screens. Tested before delivery, explained in plain language.">
+<link rel="canonical" href="https://newdaysdevelopment.com/">
+<meta property="og:title" content="New Days Development · FiveM scripts, tested before delivery">
+<meta property="og:description" content="New Days Development builds and fixes FiveM QBCore scripts. Fixed-price quotes, tested on our own server, explained in plain language.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://newdaysdevelopment.com/">
-<meta name="theme-color" content="#050607">
-<link rel="icon" type="image/png" href="assets/nd-icon.png">
-<link rel="apple-touch-icon" href="assets/nd-icon.png">
 <meta property="og:image" content="https://newdaysdevelopment.com/assets/hero.webp">
+<meta name="theme-color" content="#050607">
+<link rel="icon" type="image/png" href="/assets/nd-icon.png">
+<link rel="apple-touch-icon" href="/assets/nd-icon.png">
 <script>document.documentElement.classList.add('js');</script>
-<style>
-  /* ---------- New Days Development brand ---------- */
-  :root {
-    --neon: #39FF14;        /* Neon Green */
-    --green: #16C60C;       /* Deep Green */
-    --black: #050607;       /* Matte Black */
-    --char: #111418;        /* Charcoal */
-    --silver: #C7CDD3;      /* Metallic Silver */
-    --white: #F5F5F5;       /* Off-White */
-
-    --muted: rgba(199, 205, 211, 0.68);
-    --line: rgba(199, 205, 211, 0.10);
-    --line-strong: rgba(199, 205, 211, 0.18);
-    --glow: rgba(57, 255, 20, 0.28);
-    --glow-soft: rgba(57, 255, 20, 0.10);
-    --radius: 16px;
-    --max: 1120px;
-    --ease: cubic-bezier(.2, .7, .2, 1);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--black);
-    color: var(--silver);
-    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  /* faint technical grid behind everything */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(199, 205, 211, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(199, 205, 211, 0.035) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-  }
-  a { color: inherit; }
-  ::selection { background: var(--neon); color: var(--black); }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-  /* metallic headline text */
-  h1, h2, h3 { color: var(--white); }
-  .metal {
-    background: linear-gradient(180deg, var(--white) 0%, var(--silver) 55%, #9aa2ab 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .neon-text { color: var(--neon); text-shadow: 0 0 18px var(--glow); }
-
-  /* ---------- Header ---------- */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(5, 6, 7, 0.78);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  header::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.45), transparent);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; text-decoration: none; letter-spacing: 0.3px; color: var(--white); white-space: nowrap; }
-  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(199,205,211,.18), 0 0 14px -2px rgba(57,255,20,.35); }
-  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; position: relative; transition: color .2s var(--ease); }
-  .nav ul a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
-    background: var(--neon); box-shadow: 0 0 10px var(--glow);
-    transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
-  }
-  .nav ul a:hover { color: var(--white); }
-  .nav ul a:hover::after { transform: scaleX(1); }
-  @media (max-width: 760px) { .nav ul { display: none; } }
-
-  /* ---------- Buttons ---------- */
-  .btn {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 13px 22px; border-radius: 11px;
-    font-weight: 650; text-decoration: none; font-size: 15px; white-space: nowrap;
-    border: 1px solid var(--line-strong); color: var(--white);
-    transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
-  }
-  .btn svg { width: 18px; height: 18px; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:focus-visible, .nav ul a:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
-  .btn-primary {
-    background: linear-gradient(180deg, var(--neon), var(--green));
-    color: var(--black); border-color: transparent;
-    box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.35), 0 8px 28px -8px var(--glow);
-  }
-  .btn-primary:hover { box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.6), 0 10px 36px -6px rgba(57, 255, 20, 0.45); }
-  .btn-ghost { background: rgba(17, 20, 24, 0.6); }
-  .btn-ghost:hover { border-color: rgba(57, 255, 20, 0.5); box-shadow: 0 0 22px -6px var(--glow); }
-  .btn-sm { padding: 9px 15px; font-size: 14px; }
-  @media (max-width: 400px) {
-    .brand { font-size: 15px; } .brand img { width: 28px; height: 28px; }
-    .nav .btn-sm { padding: 8px 12px; font-size: 13px; }
-  }
-
-  /* ---------- Hero artwork ---------- */
-  .hero-art { position: relative; max-width: 1400px; margin: 0 auto; }
-  .hero-art img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; object-position: center 40%; }
-  .hero-art::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(5,6,7,0) 62%, var(--black) 100%),
-      linear-gradient(90deg, var(--black) 0%, rgba(5,6,7,0) 8%, rgba(5,6,7,0) 92%, var(--black) 100%);
-  }
-  .js .hero-art img { opacity: 0; transform: scale(1.03); transition: opacity 1.1s var(--ease), transform 1.6s var(--ease); }
-  .js .hero-art.in img { opacity: 1; transform: none; }
-
-  /* ---------- Hero ---------- */
-  .hero { padding: 36px 0 96px; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; top: -260px; right: -180px; width: 720px; height: 720px;
-    background: radial-gradient(closest-side, rgba(57, 255, 20, 0.14), transparent);
-    pointer-events: none; animation: breathe 9s ease-in-out infinite;
-  }
-  .hero::after {
-    content: ""; position: absolute; bottom: -300px; left: -220px; width: 620px; height: 620px;
-    background: radial-gradient(closest-side, rgba(22, 198, 12, 0.08), transparent);
-    pointer-events: none;
-  }
-  @keyframes breathe { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    color: var(--neon); font-weight: 650; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase;
-    margin: 0 0 22px; padding: 7px 14px; border-radius: 999px;
-    border: 1px solid rgba(57, 255, 20, 0.28); background: rgba(57, 255, 20, 0.05);
-  }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-  h1 { font-size: clamp(38px, 6.4vw, 68px); line-height: 1.05; margin: 0 0 22px; letter-spacing: -1.5px; max-width: 15ch; }
-  .lede { font-size: 19px; color: var(--muted); max-width: 56ch; margin: 0 0 36px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-  /* ---------- Sections ---------- */
-  section { padding: 92px 0; position: relative; }
-  section + section::before, .hero + section::before {
-    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: min(var(--max), 100% - 48px); height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
-  }
-  .kicker { color: var(--neon); font-size: 13px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; margin: 0 0 10px; }
-  h2 { font-size: clamp(28px, 3.8vw, 40px); margin: 0 0 14px; letter-spacing: -0.7px; line-height: 1.15; }
-  .section-intro { color: var(--muted); max-width: 60ch; margin: 0 0 44px; font-size: 17px; }
-
-  .grid { display: grid; gap: 18px; }
-  .grid-2 { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-
-  /* ---------- Cards ---------- */
-  .card {
-    position: relative; overflow: hidden;
-    background: linear-gradient(180deg, rgba(17, 20, 24, 0.95), rgba(17, 20, 24, 0.75));
-    border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
-    transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
-  }
-  .card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(199, 205, 211, 0.22), transparent);
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(57, 255, 20, 0.35);
-    box-shadow: 0 18px 50px -24px rgba(57, 255, 20, 0.35);
-  }
-  .card h3 { margin: 18px 0 8px; font-size: 19px; letter-spacing: -0.2px; }
-  .card p { margin: 0; color: var(--muted); }
-  .icon {
-    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex: none;
-    color: var(--neon);
-    background: radial-gradient(circle at 50% 40%, rgba(57, 255, 20, 0.16), rgba(57, 255, 20, 0.04));
-    border: 1px solid rgba(57, 255, 20, 0.22);
-    box-shadow: inset 0 0 14px rgba(57, 255, 20, 0.08);
-  }
-  .icon svg { width: 22px; height: 22px; filter: drop-shadow(0 0 4px rgba(57, 255, 20, 0.5)); }
-
-  /* ---------- Steps ---------- */
-  .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
-  .steps li {
-    counter-increment: step; position: relative;
-    background: rgba(17, 20, 24, 0.85); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 22px 24px 22px 82px;
-    transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
-  }
-  .steps li:hover { border-color: rgba(57, 255, 20, 0.3); box-shadow: 0 14px 40px -26px rgba(57, 255, 20, 0.4); }
-  .steps li::before {
-    content: counter(step, decimal-leading-zero); position: absolute; left: 22px; top: 20px;
-    width: 40px; height: 40px; border-radius: 11px;
-    display: grid; place-items: center; font-weight: 700; font-size: 14px; letter-spacing: .5px;
-    color: var(--neon); border: 1px solid rgba(57, 255, 20, 0.35);
-    background: rgba(57, 255, 20, 0.06); box-shadow: 0 0 16px -4px var(--glow);
-  }
-  .steps strong { display: block; margin-bottom: 3px; color: var(--white); }
-  .steps span { color: var(--muted); }
-
-  /* ---------- Promises ---------- */
-  .promise { display: flex; gap: 16px; align-items: flex-start; }
-  .promise h3 { margin: 2px 0 6px; }
-
-  /* ---------- Notes ---------- */
-  .note {
-    background: rgba(17, 20, 24, 0.6); border: 1px dashed var(--line-strong); border-radius: var(--radius);
-    padding: 22px 26px; color: var(--muted); margin: 26px 0 0;
-  }
-  .note strong { color: var(--white); }
-
-  /* ---------- Contact ---------- */
-  .contact-panel {
-    position: relative; overflow: hidden; text-align: center;
-    border: 1px solid rgba(57, 255, 20, 0.22); border-radius: 22px;
-    padding: 64px 28px;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(57, 255, 20, 0.12), transparent 60%),
-      linear-gradient(180deg, var(--char), rgba(17, 20, 24, 0.6));
-    box-shadow: 0 30px 80px -40px rgba(57, 255, 20, 0.35);
-  }
-  .contact-panel .section-intro { margin-left: auto; margin-right: auto; }
-  .contact-panel .actions { justify-content: center; }
-  .small { font-size: 14px; color: var(--muted); margin: 22px 0 0; }
-
-  /* ---------- Footer ---------- */
-  footer { border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  footer .brand { font-size: 15px; } footer .brand img { width: 28px; height: 28px; }
-
-  /* ---------- Motion ---------- */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  .hero .reveal:nth-child(2) { transition-delay: .08s; }
-  .hero .reveal:nth-child(3) { transition-delay: .16s; }
-  .hero .reveal:nth-child(4) { transition-delay: .24s; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js .reveal { opacity: 1; transform: none; }
-  }
-</style>
+<script>
+  (function () {
+    var go = { '#services': '/services', '#process': '/how-it-works', '#contact': '/contact' }[location.hash];
+    if (go) location.replace(go);
+    else if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname);
+  })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="New Days Development, home">
-      <img src="assets/nd-icon.png" alt="" width="34" height="34">
+    <a class="brand" href="/" aria-label="New Days Development, home">
+      <img src="/assets/nd-icon.png" alt="" width="34" height="34">
       New Days Development
     </a>
     <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">How it works</a></li>
-      <li><a href="#promises">Our promises</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/how-it-works">How it works</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
-    <a class="btn btn-primary btn-sm" href="#contact">Get a quote</a>
+    <a class="btn btn-primary btn-sm" href="/contact">Get a quote</a>
   </div>
 </header>
 
-<main id="top">
+<main>
   <div class="hero-art reveal"><img src="assets/hero.webp" alt="New Days Development: Building what's next" width="1672" height="941" fetchpriority="high"></div>
-
   <div class="hero">
     <div class="wrap">
       <p class="eyebrow reveal"><span class="dot"></span>FiveM · QBCore development</p>
       <h1 class="reveal"><span class="metal">Scripts that work the</span> <span class="neon-text">first time</span> <span class="metal">you install them.</span></h1>
       <p class="lede reveal">New Days Development builds and fixes FiveM scripts for QBCore servers. Every job is tested on our own server before you get it, and we explain what we did in plain language.</p>
       <div class="actions reveal">
-        <a class="btn btn-primary" href="https://discord.gg/XfqHqng7Xc" target="_blank" rel="noopener">Request a quote</a>
-        <a class="btn btn-ghost" href="#services">See what we do</a>
+        <a class="btn btn-primary" href="/contact">Request a quote</a>
+        <a class="btn btn-ghost" href="/services">See what we do</a>
       </div>
     </div>
   </div>
-
-  <section id="services">
-    <div class="wrap">
-      <p class="kicker reveal">Services</p>
-      <h2 class="reveal"><span class="metal">What we do</span></h2>
-      <p class="section-intro reveal">Four services, all for QBCore. We only offer work we have already built and can test ourselves.</p>
-      <div class="grid grid-2">
-        <div class="card reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
-          <h3>Script repair</h3>
-          <p>Open scripts: send us the files and your error log, and we fix and retest them on our own test server. Scripts locked by Cfx: we fix the parts the creator left open, on your test server with temporary access you control.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4M15 7h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4M8 12h8"/></svg></div>
-          <h3>Setup and integration</h3>
-          <p>Scripts you already own, set up to work together. Open scripts are done on our test server. Locked ones are done on your test server with temporary access you control.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
-          <h3>Small custom scripts</h3>
-          <p>A new job, shop, item or activity for your players, built to a one-page plan we agree before starting.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
-          <h3>In-game screens</h3>
-          <p>Phone apps, HUDs and tablets: the screens your players look at every day, made to match your server.</p>
-        </div>
-      </div>
-      <p class="note reveal"><strong>Not offered yet:</strong> ESX or Qbox servers, complete server builds, anti-cheat, maps, vehicles, round-the-clock support, and changes to code locked by Cfx (only its creator can change that). If we haven't built it, we'll tell you.</p>
-    </div>
-  </section>
-
-  <section id="process">
-    <div class="wrap">
-      <p class="kicker reveal">Process</p>
-      <h2 class="reveal"><span class="metal">How a job works</span></h2>
-      <p class="section-intro reveal">No surprises. The price and the finish line are agreed in writing before any work starts.</p>
-      <ol class="steps">
-        <li class="reveal"><strong>Tell us what you need</strong><span>Describe the job and your setup: your QBCore version, the scripts you run, your error log, and whether any scripts are locked by Cfx.</span></li>
-        <li class="reveal"><strong>Get a one-page quote</strong><span>What we will build, what isn't included, the fixed price, the milestones and the delivery date.</span></li>
-        <li class="reveal"><strong>Pay the first milestone</strong><span>Payments go through Tebex, one milestone at a time. Work starts once the first one arrives.</span></li>
-        <li class="reveal"><strong>Weekly updates</strong><span>Every Friday you hear what is done, what is next and anything that is blocking us.</span></li>
-        <li class="reveal"><strong>See it working</strong><span>We show you the finished work running on our own test server before you pay the final milestone.</span></li>
-        <li class="reveal"><strong>Get your files</strong><span>You install them on your own server with our steps. Includes two rounds of changes and 14 days of free fixes.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="promises">
+  <section>
     <div class="wrap">
       <p class="kicker reveal">Standards</p>
       <h2 class="reveal"><span class="metal">Our promises</span></h2>
@@ -359,24 +79,12 @@
       </div>
     </div>
   </section>
-
-  <section id="contact">
+  <section class="cta-band">
     <div class="wrap">
       <div class="contact-panel reveal">
-        <p class="kicker">Contact</p>
-        <h2><span class="metal">Start a project</span></h2>
-        <p class="section-intro">Tell us what you need and we'll reply with a fixed-price quote. Small jobs are welcome.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://discord.gg/XfqHqng7Xc" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>
-            Join our Discord
-          </a>
-          <a class="btn btn-ghost" href="mailto:contact@newdaysdevelopment.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Email us
-          </a>
-        </div>
-        <p class="small">We reply with a one-page quote. No work starts until you approve it.</p>
+        <h2><span class="metal">Ready to start?</span></h2>
+        <p class="section-intro">Tell us what you need and we'll reply with a fixed-price quote.</p>
+        <div class="actions"><a class="btn btn-primary" href="/contact">Get a quote</a></div>
       </div>
     </div>
   </section>
@@ -384,42 +92,14 @@
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="New Days Development, back to top">
-      <img src="assets/nd-icon.png" alt="" width="34" height="34">
+    <a class="brand" href="/" aria-label="New Days Development, home">
+      <img src="/assets/nd-icon.png" alt="" width="34" height="34">
       New Days Development
     </a>
     <span>© 2026 New Days Development · Not affiliated with or endorsed by Cfx.re or Rockstar Games.</span>
   </div>
 </footer>
 
-<script>
-  // Fade sections in as they scroll into view. If anything fails, everything stays visible.
-  (function () {
-    var items = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  })();
-
-  // Menu links scroll to their section without adding "#section" to the web address.
-  (function () {
-    if (!window.history || !history.replaceState) return;
-    var clean = function () { history.replaceState(null, '', location.pathname + location.search); };
-    if (location.hash) clean();
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest && e.target.closest('a[href^="#"]');
-      if (!link) return;
-      var id = link.getAttribute('href').slice(1);
-      var target = id === 'top' ? null : document.getElementById(id);
-      if (id !== 'top' && !target) return;
-      e.preventDefault();
-      if (target) target.scrollIntoView({ block: 'start' });
-      else window.scrollTo(0, 0);
-      clean();
-    });
-  })();
-</script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
