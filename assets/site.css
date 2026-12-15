@@ -256,3 +256,24 @@ footer .brand { font-size: 15px; } footer .brand img { width: 28px; height: 28px
 .page-head + section::before { display: none; }
 .page-head + section { padding-top: 56px; }
 .cta-band .contact-panel { padding: 48px 28px; }
+
+/* ---------- Product catalog ---------- */
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+a.card { display: block; text-decoration: none; color: inherit; }
+a.card:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+.card .more { display: inline-block; margin-top: 16px; color: var(--neon); font-size: 14px; font-weight: 650; }
+.tag {
+  display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 650;
+  color: var(--silver); border: 1px solid var(--line-strong); background: rgba(199, 205, 211, 0.05);
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.specs { margin: 0; display: grid; grid-template-columns: minmax(120px, 200px) 1fr; }
+.specs dt, .specs dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.specs dt { color: var(--white); font-weight: 650; padding-right: 16px; }
+.specs dd { color: var(--muted); }
+.specs dt:last-of-type, .specs dd:last-of-type { border-bottom: 0; }
+.page-head .tag { margin-bottom: 18px; }
+.page-head .actions { margin-top: 30px; }
+h2 + .grid { margin-top: 32px; }
+.hero-art { overflow: hidden; }

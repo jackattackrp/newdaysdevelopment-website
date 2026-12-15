@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Days Development · FiveM scripts, tested before delivery</title>
-<meta name="description" content="New Days Development builds and fixes FiveM QBCore scripts. Fixed-price quotes, tested on our own server, explained in plain language.">
+<title>New Days Development · Software, FiveM resources and digital products</title>
+<meta name="description" content="New Days Development creates original software, FiveM resources and digital products that give you better tools and more control.">
 <link rel="canonical" href="https://newdaysdevelopment.com/">
-<meta property="og:title" content="New Days Development · FiveM scripts, tested before delivery">
-<meta property="og:description" content="New Days Development builds and fixes FiveM QBCore scripts. Fixed-price quotes, tested on our own server, explained in plain language.">
+<meta property="og:title" content="New Days Development · Software, FiveM resources and digital products">
+<meta property="og:description" content="New Days Development creates original software, FiveM resources and digital products that give you better tools and more control.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://newdaysdevelopment.com/">
 <meta property="og:image" content="https://newdaysdevelopment.com/assets/hero.webp">
@@ -16,13 +16,14 @@
 <link rel="apple-touch-icon" href="/assets/nd-icon.png">
 <script>document.documentElement.classList.add('js');</script>
 <script>
+  // Old one-page links go to the current pages
   (function () {
-    var go = { '#services': '/services', '#process': '/how-it-works', '#contact': '/contact' }[location.hash];
+    var go = { '#services': '/products', '#process': '/how-it-works', '#contact': '/support' }[location.hash];
     if (go) location.replace(go);
     else if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname);
   })();
 </script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body>
 
@@ -33,48 +34,75 @@
       New Days Development
     </a>
     <ul>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/how-it-works">How it works</a></li>
-      <li><a href="/contact">Contact</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/how-it-works">How we build</a></li>
+      <li><a href="/support">Support</a></li>
     </ul>
-    <a class="btn btn-primary btn-sm" href="/contact">Get a quote</a>
+    <a class="btn btn-primary btn-sm" href="/products">Browse products</a>
   </div>
 </header>
 
 <main>
-  <div class="hero-art reveal"><img src="assets/hero.webp" alt="New Days Development: Building what's next" width="1672" height="941" fetchpriority="high"></div>
+  <div class="hero-art reveal"><img src="/assets/hero.webp" alt="New Days Development: Building what's next" width="1672" height="941" fetchpriority="high"></div>
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="dot"></span>FiveM · QBCore development</p>
-      <h1 class="reveal"><span class="metal">Scripts that work the</span> <span class="neon-text">first time</span> <span class="metal">you install them.</span></h1>
-      <p class="lede reveal">New Days Development builds and fixes FiveM scripts for QBCore servers. Every job is tested on our own server before you get it, and we explain what we did in plain language.</p>
+      <p class="eyebrow reveal"><span class="dot"></span>Software · Technology · Digital innovation</p>
+      <h1 class="reveal"><span class="metal">Better tools.</span> <span class="neon-text">More control.</span></h1>
+      <p class="lede reveal">We create original software and digital products designed to give users better tools, better functionality, and more control.</p>
       <div class="actions reveal">
-        <a class="btn btn-primary" href="/contact">Request a quote</a>
-        <a class="btn btn-ghost" href="/services">See what we do</a>
+        <a class="btn btn-primary" href="/products">Browse products</a>
+        <a class="btn btn-ghost" href="/support">Product support</a>
       </div>
     </div>
   </div>
   <section>
     <div class="wrap">
+      <p class="kicker reveal">Products</p>
+      <h2 class="reveal"><span class="metal">What we make</span></h2>
+      <p class="section-intro reveal">Three product lines, all designed and owned by us.</p>
+      <div class="grid grid-3">
+        <a class="card reveal" href="/fivem-resources">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
+          <h3>FiveM Resources</h3>
+          <p>Scripts and resources for FiveM servers. New releases target Qbox and ESX.</p>
+          <span class="more">View category</span>
+        </a>
+        <a class="card reveal" href="/software">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01"/></svg></div>
+          <h3>Standalone Software</h3>
+          <p>Windows apps and tools that run on their own, starting with PitWall.</p>
+          <span class="more">View category</span>
+        </a>
+        <a class="card reveal" href="/digital-products">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+          <h3>Digital Products</h3>
+          <p>UI packages, developer utilities, configuration tools and asset packs.</p>
+          <span class="more">View category</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
       <p class="kicker reveal">Standards</p>
       <h2 class="reveal"><span class="metal">Our promises</span></h2>
-      <p class="section-intro reveal">Four rules we follow on every project.</p>
+      <p class="section-intro reveal">Four rules behind every product we release.</p>
       <div class="grid grid-2">
         <div class="card promise reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
-          <div><h3>Tested before delivery</h3><p>We only promise what we have tested. Every job is tested on our own server before it reaches you.</p></div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></div>
+          <div><h3>Tested before release</h3><p>We only list a framework as supported after running the product on it ourselves.</p></div>
         </div>
         <div class="card promise reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-          <div><h3>Everything in writing</h3><p>Scope, price and date are agreed before work starts. New requests are quoted separately.</p></div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <div><h3>Clear requirements</h3><p>Each product page says what the product needs and what it works with, so you know before you buy.</p></div>
         </div>
         <div class="card promise reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
-          <div><h3>Original work only</h3><p>Nothing copied, leaked or resold. We only sell what we made or have permission to sell.</p></div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
+          <div><h3>Original work only</h3><p>Nothing copied, leaked or resold. Every product we sell is our own.</p></div>
         </div>
         <div class="card promise reveal">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <div><h3>Your files stay private</h3><p>Your files, logins and plans are never shared. We never work on your live server, and any access you give us is removed when the job ends.</p></div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <div><h3>Your details stay private</h3><p>Anything you send us for product support is never shared.</p></div>
         </div>
       </div>
     </div>
@@ -82,9 +110,9 @@
   <section class="cta-band">
     <div class="wrap">
       <div class="contact-panel reveal">
-        <h2><span class="metal">Ready to start?</span></h2>
-        <p class="section-intro">Tell us what you need and we'll reply with a fixed-price quote.</p>
-        <div class="actions"><a class="btn btn-primary" href="/contact">Get a quote</a></div>
+        <h2><span class="metal">See what we are building</span></h2>
+        <p class="section-intro">Browse the catalog, starting with PitWall, our server control panel.</p>
+        <div class="actions"><a class="btn btn-primary" href="/products">Browse products</a><a class="btn btn-ghost" href="https://discord.gg/XfqHqng7Xc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Join our Discord</a></div>
       </div>
     </div>
   </section>
